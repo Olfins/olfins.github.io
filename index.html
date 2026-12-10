@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#57151f">
+<title>Viktor</title>
+<meta name="claude:search" content="Page de liens en bio écrite à la main au stylo bille bleu sur une feuille quadrillée froissée, épinglée sur un fond bordeaux avec des coupures de journaux. Les noms des sites sont entourés au stylo rouge, et les boucles se dessinent au chargement ; chaque ligne manuscrite est un lien vers un réseau social ou l'app New Day, avec en bas la ville et l'adresse e-mail.">
+<meta name="description" content="Viktor : mes réseaux et New Day, mon app pour s’organiser. Bruxelles.">
+<!-- Aperçu quand le lien est partagé (WhatsApp, Instagram, LinkedIn…). -->
+<meta property="og:title" content="Viktor">
+<meta property="og:description" content="Mes réseaux et New Day, mon app pour s’organiser.">
+<meta property="og:image" content="https://olfins.github.io/apercu-partage.jpg">
+<meta property="og:url" content="https://olfins.github.io/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2357151f'/%3E%3Crect x='12' y='10' width='40' height='46' fill='%23f3ebe6'/%3E%3Cpath d='M20 27h20M20 41h16' stroke='%23182c78' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='30' cy='41' rx='15' ry='7' fill='none' stroke='%23a3161f' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="fond.jpg">
+<!-- La police est hébergée avec la page (dossier fonts/). crossorigin est obligatoire pour une police, sinon elle est téléchargée deux fois. -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/patrick-hand-latin.woff2" crossorigin>
+<style>
+/* VOICE   un mot griffonné à la main, simple et personnel
+   IDEA    une feuille quadrillée froissée, épinglée sur un tableau bordeaux, où tu as noté tes liens et entouré les noms au stylo rouge
+   PICTURE la photo fond.jpg ; l'encre se pose dans les plis du papier (multiply)
+   COLOUR  bordeaux #57151f · papier (photo) · bic bleu #182c78 · crayon #36363e · bic rouge #a3161f
+   TYPE    Patrick Hand : écriture d'imprimerie à la main, grande hauteur d'x, tous les accents
+   MOTION  un seul moment : au chargement, les boucles rouges se tracent l'une après l'autre */
+
+/* Patrick Hand (licence SIL OFL, voir fonts/OFL.txt). Le second fichier n'est téléchargé que si un caractère rare l'exige. */
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-latin.woff2) format("woff2");font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-latin-ext.woff2) format("woff2");font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Police de secours pendant le chargement : Comic Sans réduite à 79 % pour occuper la même largeur (mesuré : 2860 px contre 2217 px). */
+@font-face{font-family:"Patrick Hand Fallback";src:local("Comic Sans MS"),local("ComicSansMS");size-adjust:79%}
+
+/* Contrastes mesurés sur le pli le plus sombre de la feuille (#b79b93) :
+   bic bleu 4,86:1 · crayon 4,63:1 (texte, minimum 4,5) · bic rouge 3,02:1 (trait graphique, minimum 3). */
+:root{--wine:#57151f;--ink:#182c78;--ink-press:#0b1a4d;--pencil:#36363e;--red:#a3161f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--wine)}
+/* Sur iPhone, la taille de base suit le réglage « Taille du texte ». */
+@supports (font:-apple-system-body){html{font:-apple-system-body}}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* La photo garde ses proportions (941 × 1672). Si le texte est agrandi, la feuille s'allonge au lieu de couper le texte. */
+.stage{position:relative;width:min(100vw,calc(100svh * 941 / 1672),560px);aspect-ratio:941/1672;
+  background:url(fond.jpg) center/100% 100% no-repeat;container-type:inline-size}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(var(--wine),rgba(87,21,31,0) 7%,rgba(87,21,31,0) 93%,var(--wine)),
+             linear-gradient(90deg,var(--wine),rgba(87,21,31,0) 4%,rgba(87,21,31,0) 96%,var(--wine))}
+
+/* La feuille. Les marges en % se calculent sur la largeur : 33,8 % = 19 % de la hauteur.
+   multiply : l'encre prend les plis et l'ombre du papier, comme une vraie écriture (et n'en devient que plus foncée). */
+.sheet{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100%;padding:33.8% 13% 16% 16%;
+  font-family:"Patrick Hand","Patrick Hand Fallback","Bradley Hand","Segoe Print",cursive;color:var(--ink);
+  transform:rotate(-1.5deg);text-wrap:pretty;mix-blend-mode:multiply}
+.sheet h1,.sheet p{margin:0;font-weight:400}
+
+/* Échelle : chaque taille suit la feuille (cqw), sans descendre sous un minimum en rem (zoom, taille de texte). */
+.name{font-size:max(14cqw,3.25rem);line-height:1}
+.under{display:block;width:52%;height:.22em;margin:.06em 0 0 -.04em;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+
+.links{list-style:none;margin:.9em 0 0;padding:0;font-size:max(6.2cqw,1.4rem)}
+.links li+li{margin-top:.45em}
+/* Le « bouton invisible » : toute la ligne est un lien ; seule la boucle rouge dit qu'on peut toucher. */
+.links a,.contact a{display:block;min-height:44px;color:inherit;text-decoration:none;cursor:pointer;border-radius:.3em;
+  transition:color .15s,transform .15s}
+.links a{padding:.35em 0}
+.links a:active,.contact a:active{color:var(--ink-press);transform:translateX(.15em)}
+.links a:focus-visible,.contact a:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
+
+/* Le nom du site, entouré au stylo rouge. Trois boucles différentes, tracées à la main. */
+.big{position:relative;display:inline-block;font-size:1.65em;line-height:1;margin:.12em 0 .1em .3em}
+.loop{position:absolute;inset:-.32em -.5em -.36em -.42em;width:calc(100% + .92em);height:calc(100% + .68em);overflow:visible;pointer-events:none;
+  fill:none;stroke:var(--red);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.loop path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-width .15s}
+/* Retour au toucher : on repasse sur la boucle, elle s'épaissit. */
+.links a:active .loop path{stroke-width:3.6}
+@media (hover:hover){.links a:hover .loop path{stroke-width:3.2}}
+/* New Day : entouré deux fois, c'est le lien qui compte. */
+.loop.twice{inset:-.4em -.6em -.46em -.5em;width:calc(100% + 1.1em);height:calc(100% + .86em)}
+.links li:nth-child(3) .small{margin-top:.75em}
+
+/* Le seul mouvement de la page : les boucles se tracent l'une après l'autre au chargement.
+   Sécurité : la boucle est visible par défaut ; l'animation ne la cache que pendant son attente (backwards).
+   Si un navigateur ne joue pas l'animation, les boucles restent donc affichées. */
+@media (prefers-reduced-motion:no-preference){
+  .loop path{animation:draw .6s cubic-bezier(.45,0,.25,1) backwards}
+  .links li:nth-child(1) .loop path{animation-delay:.35s}
+  .links li:nth-child(2) .loop path{animation-delay:.8s}
+  .links li:nth-child(3) .loop path{animation-delay:1.25s;animation-duration:.9s}
+}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}2%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+
+/* Descriptions au crayon, nettement plus petites que les titres (0,72em contre 1,65em). */
+.small{display:block;font-size:.72em;line-height:1.2;margin-top:.45em;text-wrap:balance;color:var(--pencil)}
+
+/* Lieu et e-mail, en bas de la feuille. Les petites icônes au stylo montrent qu'on peut toucher. */
+.contact{list-style:none;margin:auto 0 0;padding:1.2em 0 0;font-size:max(5.3cqw,1.25rem);line-height:1.15}
+.contact a{display:flex;align-items:center;padding:.3em 0;overflow-wrap:anywhere}
+.ico{flex:none;width:1.05em;height:1.05em;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Réglage « Augmenter le contraste » : les descriptions passent du crayon au bic. */
+@media (prefers-contrast:more){:root{--pencil:var(--ink)}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="sheet">
+    <h1 class="name">Viktor<svg class="under" viewBox="0 0 150 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C34 5 86 2 147 5"/></svg></h1>
+
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/viktor-chernenko-72a7b8450/" rel="noopener"><span class="big">LinkedIn<svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 11C74 1 152 2 185 15C201 22 198 44 170 52C126 61 50 60 18 47C0 39 4 20 26 13C52 5 98 4 132 7"/></svg></span></a></li>
+      <li><a href="https://letterboxd.com/Viktorchernenko/" rel="noopener"><span class="big">Letterboxd<svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M176 9C130 2 58 3 24 15C3 23 2 43 30 52C74 62 150 60 182 46C200 38 199 18 172 11C150 6 112 5 80 8"/></svg></span><span class="small">les films que je regarde</span></a></li>
+      <li><a href="https://olfins.github.io/Newday/" rel="noopener"><span class="big">New Day<svg class="loop twice" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 13C80 1 160 3 188 18C202 27 192 48 158 54C112 62 42 58 16 44C2 36 8 17 36 10C66 4 140 7 180 16C199 22 197 41 176 50C146 61 92 63 56 60"/></svg></span><span class="small">mon app, pour ceux qui ont besoin de s’organiser, comme moi</span></a></li>
+    </ul>
+
+    <ul class="contact">
+      <li><a href="https://www.google.com/maps/place/Bruxelles" rel="noopener" aria-label="Bruxelles, voir sur la carte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 21.3c-2.6-3.4-6.4-7.6-6.3-11.6C6 6.1 8.7 3.4 12.1 3.5c3.3.1 6 2.8 5.9 6.2-.1 4-3.3 7.9-5.8 11.6"/><path d="M11.7 7.6c1.3-.3 2.6.6 2.6 1.9s-1 2.3-2.3 2.2c-1.2-.1-2-1.2-1.8-2.4.1-.8.7-1.4 1.5-1.7"/></svg>Bruxelles</a></li>
+      <li><a href="mailto:viktor.chernenko@outlook.be" aria-label="M’écrire à viktor.chernenko@outlook.be"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.3c5.8-.4 11.6-.3 17.3.1.3 3.8.2 7.6-.1 11.4-5.7.3-11.4.3-17.1-.1-.3-3.8-.3-7.6-.1-11.4z"/><path d="M3.6 6.6c2.7 2.2 5.4 4.3 8.3 6.1 2.9-1.9 5.6-4 8.4-6.2"/></svg>viktor.chernenko@<wbr>outlook.be</a></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
