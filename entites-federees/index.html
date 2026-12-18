@@ -62,7 +62,7 @@ button{font:inherit;cursor:pointer}
       <p>Trois Régions, trois Communautés, trois commissions bruxelloises. Voici qui les compose, qui les gouverne et quelles règles les relient.</p>
       <div class="ctas"><a class="btn p" href="#explorer">Explorer les entités</a><a class="btn s" href="#assemblees">Voir les hémicycles</a></div>
     </div>
-    <div><svg id="heroMap" viewBox="0 0 700 580" role="img" aria-label="Carte schématique des Régions de Belgique"></svg><div class="mleg" id="legHero"></div></div>
+    <div><div class="s3d" id="heroStage"><svg id="heroMap" viewBox="0 0 700 580" role="img" aria-label="Carte schématique des Régions de Belgique"></svg></div><div class="mleg" id="legHero"></div><p class="hint3d" id="heroHint" hidden>Hauteur des colonnes = nombre de députés. Faites glisser pour tourner la carte.</p></div>
   </div>
   <div class="w kw"><div class="kpis">
     <div><b>313</b><span>élus directs dans 4 parlements</span></div>
@@ -125,6 +125,17 @@ button{font:inherit;cursor:pointer}
 .hat h3{font-size:20px;font-stretch:100%}
 .hat p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 @media(max-width:600px){.hat{grid-template-columns:56px minmax(0,1fr);padding:12px}.hat b{font-size:28px}.hat h3{font-size:18px}.panel{padding:16px}.fk{gap:8px}}
+.s3d{position:relative;width:100%;aspect-ratio:1.25;touch-action:pan-y}
+.s3d canvas{display:block;width:100%!important;height:100%!important;border-radius:18px}
+.s3d .lbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font:700 14px/1.15 Archivo,'Public Sans',sans-serif;font-stretch:100%;color:#fff;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.s3d .lbl small{display:block;font:500 12px 'Public Sans',sans-serif;opacity:.9}
+.s3d .rot{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#13235b;font-weight:700;font-size:14px}
+.hero .hint3d{font-size:14px;color:#b9c6ea;margin:6px 0 0}
+#bxHemi .s3d{aspect-ratio:1.35;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--bx) 14%,var(--bg)),var(--bg) 70%);border-radius:18px}
+@media(max-width:600px){.s3d .lbl{font-size:12px}.s3d .lbl small{font-size:11px}}
+#bxHemi .s3d .lbl{color:var(--ink);text-shadow:none;font-size:15px}
+button.hat{font:inherit;text-align:left;width:100%;border:0;border-left:6px solid var(--c);color:var(--ink);cursor:pointer}
+button.hat[aria-pressed=true]{background:color-mix(in srgb,var(--c) 16%,var(--alt));box-shadow:inset 0 0 0 2px var(--c)}
 .gov{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:640px){.gov{grid-template-columns:minmax(0,1fr)}}
 .gov div{padding:14px;border-radius:12px;border:1px solid var(--line)}
@@ -134,14 +145,14 @@ button{font:inherit;cursor:pointer}
 <section class="act" id="bruxelles">
   <div class="w">
     <h2>À Bruxelles, les mêmes 89 élus portent trois casquettes</h2>
-    <p class="lead">C’est le dédoublement fonctionnel : on ne vote pas pour la COCOF, la VGC ou la COCOM. On y siège parce qu’on est député bruxellois.</p>
+    <p class="lead">C’est le dédoublement fonctionnel : on ne vote pas pour la COCOF, la VGC ou la COCOM. On y siège parce qu’on est député bruxellois. Choisissez une casquette pour voir qui siège.</p>
     <div class="bx">
       <div id="bxHemi"></div>
       <div class="hats">
-        <div class="hat" style="--c:var(--bx)"><b>89</b><div><h3>Parlement de la Région</h3><p>Matières régionales : logement, mobilité, environnement. Ordonnances.</p></div></div>
-        <div class="hat" style="--c:var(--cof)"><b>72</b><div><h3>Assemblée de la COCOF</h3><p>Le groupe français. Décrets dans les matières reçues de la Communauté française (art. 138).</p></div></div>
-        <div class="hat" style="--c:var(--vgc)"><b>17</b><div><h3>Assemblée de la VGC</h3><p>Le groupe néerlandais. Pas de pouvoir législatif.</p></div></div>
-        <div class="hat" style="--c:var(--com)"><b>89</b><div><h3>Assemblée réunie de la COCOM</h3><p>Tous ensemble, pour les institutions bicommunautaires (CPAS, hôpitaux publics). Majorité requise dans chaque groupe.</p></div></div>
+        <button class="hat" data-hl="region" aria-pressed="true" style="--c:var(--bx)"><b>89</b><div><h3>Parlement de la Région</h3><p>Matières régionales : logement, mobilité, environnement. Ordonnances.</p></div></button>
+        <button class="hat" data-hl="cocof" aria-pressed="false" style="--c:var(--cof)"><b>72</b><div><h3>Assemblée de la COCOF</h3><p>Le groupe français. Décrets dans les matières reçues de la Communauté française (art. 138).</p></div></button>
+        <button class="hat" data-hl="vgc" aria-pressed="false" style="--c:var(--vgc)"><b>17</b><div><h3>Assemblée de la VGC</h3><p>Le groupe néerlandais. Pas de pouvoir législatif.</p></div></button>
+        <button class="hat" data-hl="cocom" aria-pressed="false" style="--c:var(--com)"><b>89</b><div><h3>Assemblée réunie de la COCOM</h3><p>Tous ensemble, pour les institutions bicommunautaires (CPAS, hôpitaux publics). Majorité requise dans chaque groupe.</p></div></button>
       </div>
     </div>
     <div class="gov">
@@ -250,6 +261,8 @@ th{font-size:13px;color:var(--mute)}
 </section>
 <footer class="foot"><div class="w">Synthèse de droit constitutionnel belge · Titre 4, chapitre 1. Carte schématique : frontières simplifiées.</div></footer>
 
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -361,7 +374,7 @@ const leg=(id,m)=>{$(id).innerHTML=small.matches?LEG[m].map(([c,t])=>`<span><i s
 const VB=()=>small.matches?'0 50 680 520':'0 0 830 580';
 function drawMaps(first){
   const lab=!small.matches;
-  $('heroMap').setAttribute('viewBox',VB());$('heroMap').innerHTML=mapSVG('reg',{anim:first,dark:true,id:'h',labels:lab});leg('legHero','reg');
+  if($('heroMap')){$('heroMap').setAttribute('viewBox',VB());$('heroMap').innerHTML=mapSVG('reg',{anim:first,dark:true,id:'h',labels:lab})}leg('legHero','reg');
   $('mapReg').setAttribute('viewBox',VB());$('mapReg').innerHTML=mapSVG('reg',{id:'r',labels:lab});leg('legReg','reg');
   $('mapCom').setAttribute('viewBox',VB());$('mapCom').innerHTML=mapSVG('com',{id:'c',labels:lab});leg('legCom','com');
 }
@@ -425,6 +438,102 @@ $('tReg').onclick=()=>setMode('reg');$('tCom').onclick=()=>setMode('com');
 const links=[...document.querySelectorAll('#navlinks a')];
 const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+x.target.id;a.setAttribute('aria-current',on);if(on)a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})})})},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>io.observe(document.querySelector(a.getAttribute('href'))));
+
+// ---------- 3D (three.js r128, self-hosted). Falls back to the SVG if WebGL is missing. ----------
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches, COARSE=matchMedia('(pointer:coarse)').matches;
+function webgl(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
+const has3D=typeof THREE!=='undefined'&&webgl();
+function stage(el,{bg=null,fov=32}={}){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.outputEncoding=THREE.sRGBEncoding;
+  el.appendChild(r.domElement);
+  const sc=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(fov,1,.1,100);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x8090b0,.75));
+  const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(-4,9,6);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});sc.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;sc.add(ground);
+  const ctl=new THREE.OrbitControls(cam,r.domElement);
+  Object.assign(ctl,{enableDamping:true,dampingFactor:.08,enableZoom:false,enablePan:false,minPolarAngle:.35,maxPolarAngle:1.25,autoRotate:!RM,autoRotateSpeed:.6});
+  if(COARSE){ctl.enabled=false;const b=document.createElement('button');b.className='rot';b.type='button';b.textContent='Faire pivoter';
+    b.onclick=()=>{ctl.enabled=!ctl.enabled;b.textContent=ctl.enabled?'Terminer':'Faire pivoter';r.domElement.style.touchAction=ctl.enabled?'none':'pan-y'};el.appendChild(b)}
+  r.domElement.style.touchAction=COARSE?'pan-y':'none';
+  const lbls=[];
+  const label=(html,pos)=>{const d=document.createElement('div');d.className='lbl';d.innerHTML=html;el.appendChild(d);lbls.push({d,p:pos});return d};
+  let vis=false,raf=0;
+  const size=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const v=new THREE.Vector3();
+  const frame=()=>{raf=0;const moved=ctl.update();r.render(sc,cam);
+    const w=el.clientWidth,h=el.clientHeight;
+    lbls.forEach(({d,p})=>{v.copy(p).project(cam);d.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`});
+    if(vis&&(moved||ctl.autoRotate))raf=requestAnimationFrame(frame)};
+  new ResizeObserver(()=>{size();if(!raf)frame()}).observe(el);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(el);
+  ctl.addEventListener('change',()=>{if(!raf)raf=requestAnimationFrame(frame)});
+  size();
+  return {sc,cam,ctl,label,redraw:()=>{if(!raf)raf=requestAnimationFrame(frame)}};
+}
+function heroMap3D(){
+  const el=$('heroStage'); const svg=$('heroMap');
+  const T=([lo,la])=>{const [x,y]=P([lo,la]);return new THREE.Vector2(x/100,-y/100)};
+  const shape=pts=>new THREE.Shape(pts.map(T));
+  const WAx=[...L,[5.97,50.75],[5.93,50.60],[6.03,50.48],[6.08,50.36],[5.97,50.24],[6.03,50.16],...SO.slice(7)];
+  const FLp=[...N,...[...L].reverse(),[2.63,50.82]];
+  const BASE=.16, H=n=>n/124*1.7;
+  const S=stage(el); svg.remove(); $('heroHint').hidden=false;
+  const g=new THREE.Group(); g.rotation.x=-Math.PI/2; S.sc.add(g);
+  const mat=(c,k=0)=>new THREE.MeshStandardMaterial({color:new THREE.Color(c).lerp(new THREE.Color('#ffffff'),k).convertSRGBToLinear(),roughness:.6,metalness:.04});
+  const ext=(sh,c)=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:BASE,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2}),mat(c,.25));m.castShadow=m.receiveShadow=true;g.add(m);return m};
+  const [bxc,byc]=P([4.37,50.84]);
+  const flS=shape(FLp),hole=new THREE.Path();hole.absarc(bxc/100,-byc/100,.24,0,Math.PI*2,true);flS.holes.push(hole);
+  ext(flS,HEX.flandre);ext(shape(WAx),HEX.wallonie);ext(shape(DG),HEX.dg);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,BASE+.03,48),mat(HEX.rbc,.25));disc.rotation.x=Math.PI/2;disc.position.set(bxc/100,-byc/100,(BASE+.03)/2);disc.castShadow=true;g.add(disc);
+  // one bar per regional / community parliament: height = seats
+  const BARS=[[3.45,51.02,124,HEX.flandre,'Flandre'],[4.37,50.84,89,HEX.rbc,'Bruxelles'],[4.95,50.1,75,HEX.wallonie,'Wallonie'],[6.16,50.42,25,HEX.dg,'Germanophones']];
+  const meshes=BARS.map(([lo,la,n,c])=>{const p=T([lo,la]);const m=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,H(n),40),mat(c));m.rotation.x=Math.PI/2;m.position.set(p.x,p.y,BASE+H(n)/2);m.castShadow=true;m.userData={h:H(n)};g.add(m);return m});
+  const box=new THREE.Box3().setFromObject(g),c=box.getCenter(new THREE.Vector3());g.position.x-=c.x;g.position.z-=c.z;
+  S.cam.position.set(0,6.4,8.2);S.ctl.target.set(0,.55,.1);
+  BARS.forEach(([lo,la,n,,name])=>{const p=T([lo,la]);S.label(name+'<small>'+n+' députés</small>',new THREE.Vector3(p.x-c.x,BASE+H(n)+.12,-p.y-c.z))});
+  const cyl=null;
+  // single orchestrated entrance: the bars rise from the map
+  if(!RM){const t0=performance.now();
+    const grow=t=>{const k=Math.min(1,(t-t0)/1500);meshes.forEach((m,i)=>{const e=Math.max(.001,Math.min(1,(k*1.4-i*.12)));const q=1-Math.pow(1-e,3);m.scale.y=Math.max(.001,q);m.position.z=BASE+m.userData.h*m.scale.y/2});S.redraw();if(k<1)requestAnimationFrame(grow)};
+    meshes.forEach(m=>{m.scale.y=.001;m.position.z=BASE});requestAnimationFrame(grow)}
+  S.redraw();
+}
+function bxHemi3D(){
+  const host=$('bxHemi'); const cap=host.querySelector('p'); host.querySelector('svg').remove();
+  const el=document.createElement('div');el.className='s3d';host.insertBefore(el,cap);
+  const S=stage(el,{fov:30}); S.ctl.autoRotate=false; S.ctl.minAzimuthAngle=-.9;S.ctl.maxAzimuthAngle=.9;
+  // layout: same algorithm as the 2D hemicycle, rows rising like tiers
+  const total=89,d=.22,r0=1.15,rows=6,radii=[...Array(rows)].map((_,i)=>r0+i*d),rs=radii.reduce((a,b)=>a+b,0);
+  let counts=radii.map(r=>Math.floor(total*r/rs)),rest=total-counts.reduce((a,b)=>a+b,0);for(let i=rows-1;rest>0;i--,rest--)counts[i]++;
+  const pts=[];radii.forEach((r,i)=>{const n=counts[i];for(let j=0;j<n;j++){const a=Math.PI*(j/(n-1));pts.push({a,i,x:-r*Math.cos(a),z:-r*Math.sin(a)+1,y:.09+i*.11})}});
+  pts.sort((p,q)=>p.a-q.a||q.i-p.i);
+  const geo=new THREE.SphereGeometry(.085,20,14),seats=[];
+  const base=new THREE.Color(HEX.rbc).convertSRGBToLinear(),nl=new THREE.Color(HEX.flandre).convertSRGBToLinear(),dim=new THREE.Color('#c6ccd8').convertSRGBToLinear();
+  pts.forEach((p,k)=>{const fr=k<72;const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:(fr?base:nl).clone(),roughness:.35,metalness:.1}));m.position.set(p.x,p.y,p.z);m.castShadow=true;m.userData.fr=fr;S.sc.add(m);seats.push(m)});
+  // tiers and podium
+  radii.forEach((r,i)=>{const t=new THREE.Mesh(new THREE.RingGeometry(r-d/2,r+d/2,64,1,0,Math.PI),new THREE.MeshStandardMaterial({color:0xe7ebf3,side:THREE.DoubleSide,roughness:.9}));t.rotation.x=-Math.PI/2;t.position.set(0,.005+i*.11,1);t.receiveShadow=true;S.sc.add(t)});
+  const pod=new THREE.Mesh(new THREE.BoxGeometry(.7,.16,.3),new THREE.MeshStandardMaterial({color:0x13235b,roughness:.6}));pod.position.set(0,.08,.82);pod.castShadow=true;S.sc.add(pod);
+  S.cam.position.set(0,4.7,5.9);S.ctl.target.set(0,.1,.2);
+  const info=S.label('',new THREE.Vector3(0,.05,1.75));
+  const TXT={region:['Parlement de la Région','89 sièges'],cocof:['Assemblée de la COCOF','72 sièges : le groupe français'],vgc:['Assemblée de la VGC','17 sièges : le groupe néerlandais'],cocom:['Assemblée réunie de la COCOM','89 sièges, majorité dans chaque groupe']};
+  const target=seats.map(()=>({c:new THREE.Color(),s:1}));
+  let anim=0;
+  function setHL(k){
+    seats.forEach((m,i)=>{const on=k==='cocof'?m.userData.fr:k==='vgc'?!m.userData.fr:true;
+      target[i].c.copy(on?(k==='cocof'?new THREE.Color(HEX.cocof).convertSRGBToLinear():k==='vgc'?new THREE.Color(HEX.vgc).convertSRGBToLinear():k==='cocom'?(m.userData.fr?base:nl).clone().lerp(new THREE.Color(HEX.cocom).convertSRGBToLinear(),.35):(m.userData.fr?base:nl)):dim);
+      target[i].s=on?1:.7});
+    info.innerHTML=TXT[k][0]+'<small>'+TXT[k][1]+'</small>';
+    const t0=performance.now();cancelAnimationFrame(anim);
+    const step=t=>{const e=RM?1:Math.min(1,(t-t0)/450);seats.forEach((m,i)=>{m.material.color.lerp(target[i].c,e);const s=m.scale.x+(target[i].s-m.scale.x)*e;m.scale.setScalar(s)});S.redraw();if(e<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);
+  }
+  document.querySelectorAll('button.hat').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('button.hat').forEach(x=>x.setAttribute('aria-pressed',x===b));setHL(b.dataset.hl)}));
+  setHL('region');
+}
+if(has3D){try{heroMap3D()}catch(e){console.log('3D hero off',e)}try{bxHemi3D()}catch(e){console.log('3D hemi off',e)}}
 
 const start=d=>{if(d&&d.ent){st={...st,...d}} setMode(st.mode);list();fiche()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
