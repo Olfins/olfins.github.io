@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les entités fédérées belges — schéma interactif</title>
+<meta name="claude:search" content="Présentation interactive, façon page de lancement, des entités fédérées belges : carte des Régions et des Communautés, hémicycles des huit assemblées dessinés à la même échelle, les trois casquettes des élus bruxellois, la chronologie 1970-2014, les règles communes, puis un explorateur où chaque entité ouvre sa fiche détaillée. Grandes typographies, aplats de couleurs propres à chaque entité, bandeau bleu profond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens. Type: Archivo (variable width) for display, Public Sans (USWDS, open source) for text.
+   Colours: one deep institutional blue for the stage, entity colours as the "product" palette, one action blue. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--alt:light-dark(#f3f5fa,#121b30);--ink:light-dark(#111827,#e9edf5);--mute:light-dark(#4b5563,#a5afc2);--line:light-dark(#e5e7eb,#26324d);--stage:#13235b;--act:light-dark(#1d4ed8,#7aa2ff);
+--fl:#f2c230;--wa:#e03a3e;--bx:#2f6fde;--cf:#c2263c;--dg:#1fa67a;--cof:#f08a24;--vgc:#c99a00;--com:#7b4fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Public Sans',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){body{font-size:16px}.w{padding:0 16px}}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fl);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--stage) 94%,transparent);backdrop-filter:blur(8px)}
+.nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:#cfd8f0;text-decoration:none;font-size:14px;font-weight:600;padding:16px 12px;border-bottom:3px solid transparent}
+.nav a[aria-current=true]{color:#fff;border-color:var(--fl)}
+.hero{background:var(--stage);color:#fff;padding:40px 0 56px;overflow:hidden}
+.hero .w:not(.kw){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+@media(max-width:880px){.hero .w:not(.kw){grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,5.4vw,74px)}
+.hero h1 span{display:block;font-stretch:70%;font-weight:600;color:#b9c6ea}
+.hero p{color:#cfd8f0;font-size:clamp(17px,1.7vw,21px);max-width:44ch;margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.p{background:var(--fl);color:#13235b}
+.btn.s{border-color:#5b6fae;color:#fff}
+#heroMap{width:100%;height:auto;display:block}
+#heroMap .reg{opacity:0;transform:translateY(10px);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2a3d7a;margin-top:44px;border-radius:14px;overflow:hidden}
+.kpis div{background:#172a6a;padding:18px}
+.kpis b{display:block;font:800 clamp(30px,4vw,46px)/1 Archivo,sans-serif;font-stretch:100%;font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;color:#b9c6ea}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="w" id="navlinks">
+  <a href="#territoires">Deux cartes</a><a href="#assemblees">Huit assemblées</a><a href="#bruxelles">Bruxelles</a><a href="#histoire">1970 → 2014</a><a href="#regles">Règles du jeu</a><a href="#explorer">Explorer</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="w">
+    <div>
+      <h1>Un pays, huit assemblées<span>dont sept qui font la loi</span></h1>
+      <p>Trois Régions, trois Communautés, trois commissions bruxelloises. Voici qui les compose, qui les gouverne et quelles règles les relient.</p>
+      <div class="ctas"><a class="btn p" href="#explorer">Explorer les entités</a><a class="btn s" href="#assemblees">Voir les hémicycles</a></div>
+    </div>
+    <div><svg id="heroMap" viewBox="0 0 700 580" role="img" aria-label="Carte schématique des Régions de Belgique"></svg><div class="mleg" id="legHero"></div></div>
+  </div>
+  <div class="w kw"><div class="kpis">
+    <div><b>313</b><span>élus directs dans 4 parlements</span></div>
+    <div><b>89</b><span>Bruxellois, 72 F et 17 N</span></div>
+    <div><b>5 ans</b><span>de législature, sans dissolution</span></div>
+    <div><b>2/3</b><span>pour un décret d’autonomie constitutive</span></div>
+  </div></div>
+</header>
+
+<style>
+.act{padding:76px 0}
+@media(max-width:600px){.act{padding:48px 0}.act .lead{margin:10px 0 24px}.hero{padding:28px 0 36px}.kpis{margin-top:28px}.kpis div{padding:14px}}
+.act.alt{background:var(--alt)}
+.act h2{font-size:clamp(32px,4.6vw,56px);max-width:20ch}
+.act .lead{margin:14px 0 34px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo figure{margin:0}
+.duo svg{width:100%;height:auto;display:block}
+.duo figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}.mleg span{display:inline-flex;align-items:center;gap:6px}.mleg i{width:12px;height:12px;border-radius:3px;flex:none}
+.hero .mleg{color:#dfe6f7}
+.duo figcaption b{color:var(--ink);font-family:Archivo,sans-serif;font-size:22px;display:block;font-stretch:100%}
+</style>
+<section class="act" id="territoires">
+  <div class="w">
+    <h2>Deux découpages se superposent sur le même territoire</h2>
+    <p class="lead">Les Régions suivent le sol (économie, environnement, logement). Les Communautés suivent la langue et les personnes (culture, enseignement, santé). À Bruxelles, les deux Communautés agissent côte à côte.</p>
+    <div class="duo">
+      <figure><svg id="mapReg" viewBox="0 0 830 580" role="img" aria-label="Les trois Régions"></svg><div class="mleg" id="legReg"></div><figcaption><b>Trois Régions</b>flamande, wallonne, Bruxelles-Capitale · art. 3 et 39 Const.</figcaption></figure>
+      <figure><svg id="mapCom" viewBox="0 0 830 580" role="img" aria-label="Les trois Communautés"></svg><div class="mleg" id="legCom"></div><figcaption><b>Trois Communautés</b>flamande, française, germanophone · art. 2 et 127 à 130 Const.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.hemis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}
+.h{border:0;background:none;color:var(--ink);text-align:left;padding:0}
+.h svg{display:block;max-width:100%;height:auto}
+.h b{display:block;font:800 20px/1.15 Archivo,sans-serif;font-stretch:100%;margin-top:6px}
+.h span{font-size:14px;color:var(--mute)}
+.h:hover b{color:var(--act)}
+@media(max-width:600px){.hemis{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.h b{font-size:16px}.h span{font-size:13px}}
+.grp{grid-column:1/-1;font:700 15px 'Public Sans',sans-serif;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+</style>
+<section class="act alt" id="assemblees">
+  <div class="w">
+    <h2>Huit assemblées, dessinées à la même échelle</h2>
+    <p class="lead">Un point = un siège. Les quatre premières sont élues directement ; les quatre autres réutilisent des élus d’autres parlements. Touchez un hémicycle pour ouvrir sa fiche détaillée.</p>
+    <div class="hemis" id="hemis"></div>
+  </div>
+</section>
+
+<style>
+.bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+@media(max-width:860px){.bx{grid-template-columns:minmax(0,1fr)}}
+.hats{display:grid;gap:14px}
+.hat{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--alt);border-left:6px solid var(--c)}
+.hat b{font:800 34px/1 Archivo,sans-serif;font-stretch:100%;color:var(--c)}
+.hat h3{font-size:20px;font-stretch:100%}
+.hat p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:600px){.hat{grid-template-columns:56px minmax(0,1fr);padding:12px}.hat b{font-size:28px}.hat h3{font-size:18px}.panel{padding:16px}.fk{gap:8px}}
+.gov{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.gov{grid-template-columns:minmax(0,1fr)}}
+.gov div{padding:14px;border-radius:12px;border:1px solid var(--line)}
+.gov h3{font-size:18px;font-stretch:100%}
+.gov p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+</style>
+<section class="act" id="bruxelles">
+  <div class="w">
+    <h2>À Bruxelles, les mêmes 89 élus portent trois casquettes</h2>
+    <p class="lead">C’est le dédoublement fonctionnel : on ne vote pas pour la COCOF, la VGC ou la COCOM. On y siège parce qu’on est député bruxellois.</p>
+    <div class="bx">
+      <div id="bxHemi"></div>
+      <div class="hats">
+        <div class="hat" style="--c:var(--bx)"><b>89</b><div><h3>Parlement de la Région</h3><p>Matières régionales : logement, mobilité, environnement. Ordonnances.</p></div></div>
+        <div class="hat" style="--c:var(--cof)"><b>72</b><div><h3>Assemblée de la COCOF</h3><p>Le groupe français. Décrets dans les matières reçues de la Communauté française (art. 138).</p></div></div>
+        <div class="hat" style="--c:var(--vgc)"><b>17</b><div><h3>Assemblée de la VGC</h3><p>Le groupe néerlandais. Pas de pouvoir législatif.</p></div></div>
+        <div class="hat" style="--c:var(--com)"><b>89</b><div><h3>Assemblée réunie de la COCOM</h3><p>Tous ensemble, pour les institutions bicommunautaires (CPAS, hôpitaux publics). Majorité requise dans chaque groupe.</p></div></div>
+      </div>
+    </div>
+    <div class="gov">
+      <div><h3>Gouvernement bruxellois</h3><p>Ministre-président, 2 ministres F, 2 ministres N, et 3 secrétaires d’État dont au moins 1 N.</p></div>
+      <div><h3>Double majorité</h3><p>45 sur 89, et 37 sur 72 côté F, et 9 sur 17 côté N. D’où plus de vingt mois de formation après 2024.</p></div>
+      <div><h3>Gouvernement Dilliès</h3><p>Serment le 14 février 2026. Méfiance contre un ministre : majorité de son groupe linguistique.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:linear-gradient(90deg,var(--fl),var(--wa),var(--bx),var(--dg))}
+.tl div{padding:0 16px 0 0}
+.tl b{display:inline-grid;place-items:center;height:58px;padding:0 14px;border-radius:12px;background:var(--stage);color:#fff;font:800 26px Archivo,sans-serif;font-stretch:100%;position:relative}
+.tl h3{font-size:20px;font-stretch:100%;margin:14px 0 4px}
+.tl p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr);gap:20px}.tl::before{display:none}}
+</style>
+<section class="act alt" id="histoire">
+  <div class="w">
+    <h2>Quatre dates à ne pas mélanger</h2>
+    <p class="lead">Reconnaître une entité, la faire fonctionner et lui donner des élus propres sont trois étapes différentes.</p>
+    <div class="tl">
+      <div><b>1970</b><h3>Reconnaissance</h3><p>Communautés et Régions inscrites dans la Constitution.</p></div>
+      <div><b>1980</b><h3>Mise en place</h3><p>La loi spéciale du 8 août 1980 crée les institutions, composées de parlementaires nationaux.</p></div>
+      <div><b>1993</b><h3>État fédéral</h3><p>Art. 1er, élection directe (1res élections en 1995) et autonomie constitutive.</p></div>
+      <div><b>2014</b><h3>6e réforme</h3><p>Autonomie constitutive élargie, forme limitée pour Bruxelles et la Communauté germanophone.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--bg);padding:26px}
+.rules h3{font-size:clamp(24px,2.6vw,32px);font-stretch:100%}
+.rules p{margin:8px 0 0;color:var(--mute);font-size:16px}
+.rules em{font-style:normal;font-weight:700;color:var(--ink)}
+</style>
+<section class="act" id="regles">
+  <div class="w">
+    <h2>Les règles du jeu, identiques pour toutes</h2>
+    <p class="lead">Ce qui distingue le parlementarisme fédéré du modèle fédéral, en quatre règles.</p>
+    <div class="rules">
+      <div><h3>Aucune dissolution</h3><p>Parlements <em>monocaméraux</em>, élus pour <em>5 ans</em> avec les européennes. Ils sont trop imbriqués (75 + 19, 6 Bruxellois flamands) pour être dissous un à un.</p></div>
+      <div><h3>Un gouvernement élu</h3><p>Élu par le parlement à la <em>majorité absolue de ses membres</em>, des deux sexes. Seul le ministre-président prête serment devant le Roi. Décisions <em>collégiales</em>, par consensus.</p></div>
+      <div><h3>La méfiance est toujours constructive</h3><p>Pas de renversement sans <em>successeur</em> désigné (art. 71 LSRI). Premier cas : Parlement wallon, <em>28 juillet 2017</em>.</p></div>
+      <div><h3>Une autonomie constitutive</h3><p>Modifier certaines règles d’organisation par décret spécial aux <em>deux tiers</em>. Les décrets ordinaires : majorité absolue, comme une loi.</p></div>
+    </div>
+    <p style="font-size:15px;color:var(--mute);margin-top:16px">Statut des élus : mêmes immunités qu’au fédéral (art. 120 renvoyant aux art. 58 et 59). Exemple discuté au cours : l’affaire Wesphael (2013).</p>
+  </div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:22px;align-items:start}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.toggle{display:inline-flex;background:var(--alt);border-radius:999px;padding:4px;margin-bottom:10px}
+.toggle button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font-weight:600}
+.toggle button[aria-pressed=true]{background:var(--stage);color:#fff}
+#exMap{width:100%;height:auto;display:block}
+#exMap [data-e]{cursor:pointer}
+#exMap [data-e]:hover{filter:brightness(1.08)}
+#exMap .sel{stroke:#111827;stroke-width:4}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.list button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--c);background:none;color:var(--ink);font-size:14px;font-weight:600}
+.list button[aria-pressed=true]{background:var(--c);color:#fff}
+.fh{display:flex;gap:14px;align-items:center}
+.badge{flex:none;width:56px;height:56px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 17px Archivo,sans-serif;font-stretch:100%}
+.fh h3{font-size:clamp(24px,3vw,32px);font-stretch:100%}
+.fh p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.fk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.fk div{border-top:4px solid var(--c);padding-top:6px}
+.fk b{display:block;font:800 clamp(18px,2.4vw,28px)/1.05 Archivo,sans-serif;font-stretch:100%;hyphens:auto}
+.fk span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 12px}
+.tabs button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--c)}
+.pane p{margin:.45em 0}.pane ul{margin:.3em 0;padding-left:1.2em}.pane li{margin:.2em 0}
+.key{background:color-mix(in srgb,var(--c) 12%,var(--bg));border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--c);background:none;color:var(--ink);font-size:14px}
+.flash{animation:flash 1.4s ease-out}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+.h{cursor:pointer}
+.foot{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="act alt" id="explorer">
+  <div class="w">
+    <h2>Explorez une entité, du général au détail</h2>
+    <p class="lead">Choisissez sur la carte ou dans la liste. La fiche s’ouvre sur le parlement ; les onglets et les volets dépliables descendent jusqu’au détail.</p>
+    <div class="ex">
+      <div class="panel">
+        <div class="toggle" role="group" aria-label="Carte"><button id="tReg" aria-pressed="true">Régions</button><button id="tCom" aria-pressed="false">Communautés</button></div>
+        <svg id="exMap" viewBox="0 0 830 580" role="img" aria-label="Carte cliquable"></svg><div class="mleg" id="legEx"></div>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="panel" id="fiche" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="w">Synthèse de droit constitutionnel belge · Titre 4, chapitre 1. Carte schématique : frontières simplifiées.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const E={
+ flandre:{n:'Communauté et Région flamandes',s:'Une seule institution pour les deux (fusion)',ab:'VL',c:'var(--fl)',hex:'#e8b923',
+  par:{name:'Parlement flamand',seats:124,mode:'Élu directement',groups:[[118,'#e8b923','Élus en Région flamande'],[6,'#2563b0','Élus à Bruxelles (listes néerlandophones)']]},
+  facts:[['124','députés'],['118 + 6','Flandre + Bruxelles'],['Décrets','normes adoptées']],
+  parl:`<p>Le <b>Parlement flamand</b> compte <b>124 membres</b> élus directement pour 5 ans : <b>118</b> en Région flamande et <b>6</b> à Bruxelles, par les électeurs bruxellois qui votent pour des listes néerlandophones.</p>
+   <div class="key">Les 6 Bruxellois votent sur les matières <b>communautaires</b> (la Communauté flamande est compétente à Bruxelles), mais <b>pas</b> sur les matières <b>régionales</b> flamandes : la Région flamande n’est pas compétente à Bruxelles.</div>`,
+  gov:`<p>Le <b>Gouvernement flamand</b> est élu par le Parlement flamand. Il exerce à la fois les compétences communautaires et régionales.</p><p>Son nombre de membres est fixé par décret spécial (autonomie constitutive).</p>`,
+  norm:`<p><b>Décrets</b>, avec force de loi.</p><ul><li><b>Communautaire</b> : culture, enseignement, matières personnalisables, emploi des langues (art. 127 à 129), en région de langue néerlandaise et pour les institutions néerlandophones de Bruxelles.</li><li><b>Régional</b> : les 12 blocs de l’art. 6 LSRI, en Région flamande (5 provinces).</li></ul>`,
+  key:`<p><b>La fusion</b> : dès 1980 (art. 1er, § 1er, LSRI), les institutions de la Communauté flamande exercent les compétences de la Région flamande. Il n’existe donc pas de « Parlement de la Région flamande » ni de « Parlement de la Communauté flamande » distincts.</p><p>Logique <b>communautaire</b> dominante côté flamand : solidarité entre Flamands de Flandre et de Bruxelles.</p>`,
+  links:['vgc','rbc']},
+ wallonie:{n:'Région wallonne',s:'Région de langue française et de langue allemande',ab:'RW',c:'var(--wa)',hex:'#d23a3a',
+  par:{name:'Parlement wallon',seats:75,mode:'Élu directement',groups:[[75,'#d23a3a','Députés wallons']]},
+  facts:[['75','députés'],['5','provinces'],['Décrets','normes adoptées']],
+  parl:`<p>Le <b>Parlement wallon</b> compte <b>75 membres</b> élus directement pour 5 ans en Région wallonne.</p><div class="key">Ces 75 députés siègent <b>aussi</b> au Parlement de la Communauté française.</div>`,
+  gov:`<p>Le <b>Gouvernement wallon</b> est élu par le Parlement wallon, à la majorité absolue de ses membres.</p><p><b>Premier cas de méfiance constructive</b> : le <b>28 juillet 2017</b>, le Parlement wallon remplace le gouvernement PS-cdH (Magnette) par un gouvernement MR-cdH (Borsus).</p>`,
+  norm:`<p><b>Décrets</b> dans les 12 blocs régionaux (art. 39 Const. + art. 6 LSRI) : aménagement du territoire, environnement, logement, économie, énergie, emploi, pouvoirs subordonnés, transports…</p><p>Territoire : <b>Brabant wallon, Hainaut, Liège, Luxembourg, Namur</b> (art. 5 Const.).</p>`,
+  key:`<ul><li><b>Art. 138</b> : reçoit de la Communauté française l’exercice de compétences (formation, matières personnalisables…) pour la région de langue française.</li><li><b>Art. 139</b> : transfère à la Communauté germanophone certaines compétences régionales (logement, urbanisme, énergie, monuments et sites…).</li></ul>`,
+  links:['cf','dg']},
+ cf:{n:'Communauté française',s:'« Fédération Wallonie-Bruxelles »',ab:'CF',c:'var(--cf)',hex:'#c0392b',
+  par:{name:'Parlement de la Communauté française',seats:94,mode:'Composé indirectement',groups:[[75,'#d23a3a','Les 75 députés wallons'],[19,'#2563b0','19 députés bruxellois francophones']]},
+  facts:[['94','députés'],['75 + 19','Wallons + Bruxellois'],['0','élu direct']],
+  parl:`<p>Le Parlement de la Communauté française compte <b>94 membres</b>, <b>sans élection directe</b> : les <b>75</b> députés wallons + <b>19</b> membres du groupe français du Parlement bruxellois, <b>élus par ce groupe</b> en son sein (art. 24 LSRI).</p><div class="key">Cette composition fait partie des équilibres que l’autonomie constitutive ne peut pas modifier. Elle explique aussi pourquoi aucun parlement fédéré ne peut être dissous seul.</div>`,
+  gov:`<p>Le <b>Gouvernement de la Communauté française</b> est élu par son parlement. Il délibère collégialement, par consensus.</p>`,
+  norm:`<p><b>Décrets</b> : culture, enseignement, matières personnalisables, emploi des langues.</p><p>Territoire : <b>région de langue française</b> + institutions <b>francophones de Bruxelles</b> (critère de l’activité pour la culture et l’enseignement, de l’organisation pour les matières personnalisables).</p>`,
+  key:`<p><b>Art. 138</b> : elle a transféré l’exercice de nombreuses compétences à la <b>Région wallonne</b> et à la <b>COCOF</b> (décret aux deux tiers + décrets wallon et COCOF). Raisons : <b>politique</b> (logique régionale francophone) et <b>financière</b> (sous-financement, pas de vrai pouvoir fiscal).</p>`,
+  links:['wallonie','cocof','rbc']},
+ dg:{n:'Communauté germanophone',s:'Région de langue allemande',ab:'DG',c:'var(--dg)',hex:'#1f8a70',
+  par:{name:'Parlement de la Communauté germanophone',seats:25,mode:'Élu directement',groups:[[25,'#1f8a70','Députés germanophones']]},
+  facts:[['25','députés'],['1983','loi ordinaire'],['Décrets','normes adoptées']],
+  parl:`<p><b>25 membres</b> élus directement. Organisée par une <b>loi ordinaire</b> du 31 décembre 1983, la Communauté germanophone a eu les <b>premiers élus directs</b> au niveau fédéré.</p>`,
+  gov:`<p>Gouvernement élu par le Parlement. Son ministre-président est <b>invité</b> au Comité de concertation lorsqu’une question la concerne (il n’y siège pas d’office).</p>`,
+  norm:`<p><b>Décrets</b> dans la <b>région de langue allemande</b> (art. 130, § 2) : territoire <b>étanche</b>, identité parfaite entre critère linguistique et territorial.</p><div class="key">Elle n’est <b>pas compétente pour l’emploi des langues</b> (art. 129 ne la vise pas).</div>`,
+  key:`<p><b>Art. 139</b> : elle exerce aussi des compétences <b>régionales</b> transférées par la Région wallonne (logement, urbanisme, énergie, pouvoirs locaux, emploi…), pour répondre à la demande d’autonomie des germanophones.</p>`,
+  links:['wallonie']},
+ rbc:{n:'Région de Bruxelles-Capitale',s:'Région bilingue · 19 communes',ab:'BX',c:'var(--bx)',hex:'#2563b0',
+  par:{name:'Parlement de la Région de Bruxelles-Capitale',seats:89,mode:'Élu directement',groups:[[72,'#2563b0','Groupe linguistique français'],[17,'#e8b923','Groupe linguistique néerlandais']]},
+  facts:[['89','députés'],['72 / 17','F / N (fixe)'],['Ordonnances','normes adoptées']],
+  parl:`<p><b>89 membres</b> élus directement sur listes unilingues : <b>72</b> groupe français, <b>17</b> groupe néerlandais. Répartition <b>fixe</b> depuis 2004, indépendante des résultats : protection de la minorité néerlandophone.</p>
+   <details><summary>Répartition après les élections de 2024 (slide du cours)</summary><p>Côté F : MR 20, PS 17, PTB 14, Les Engagés 8, Ecolo 7, DéFI 4… Côté N : Groen 4, Team Fouad Ahidar 3, N-VA 2, Open Vld 2, Vooruit 2, Vlaams Belang 2, PVDA 1, CD&amp;V 1.</p></details>`,
+  gov:`<table><tr><th>Membre</th><th>Nombre</th></tr><tr><td>Ministre-président (en fait francophone)</td><td>1</td></tr><tr><td>Ministres francophones</td><td>2</td></tr><tr><td>Ministres néerlandophones</td><td>2</td></tr><tr><td>Secrétaires d’État régionaux (dont ≥ 1 N), hors gouvernement au sens strict</td><td>3</td></tr></table>
+   <div class="key"><b>Double majorité</b> : 45/89 dans le Parlement, <b>et</b> 37/72 dans le groupe F, <b>et</b> 9/17 dans le groupe N. Après 2024, plus de vingt mois de formation → gouvernement <b>Dilliès</b> (MR), serment le <b>14 février 2026</b>.</div>
+   <details><summary>Motion de méfiance : quelle majorité ?</summary><table><tr><th>Motion visant…</th><th>Majorité</th></tr><tr><td>un ministre ou secrétaire d’État F / N</td><td>son <b>groupe linguistique</b></td></tr><tr><td>le ministre-président</td><td>le <b>Parlement</b></td></tr><tr><td>tout le gouvernement</td><td><b>triple</b> : Parlement + groupe F + groupe N</td></tr></table></details>`,
+  norm:`<p><b>Ordonnances</b>, dans les matières régionales (art. 39 Const. ; art. 6 LSRI), sur le territoire de l’arrondissement de Bruxelles-Capitale (art. 2 LSRB).</p><div class="key">L’ordonnance est une norme <b>un peu moins forte</b> qu’un décret : les juges peuvent en contrôler la conformité à la Constitution et aux lois spéciales (art. 9 LSRB), et l’autorité fédérale dispose d’une <b>tutelle</b> pour protéger le rôle international et la fonction de capitale de Bruxelles (art. 45 LSRB).</div><p><b>Art. 135bis</b> : certaines compétences culturelles (ex. : musée Kanal).</p>`,
+  key:`<p><b>Dédoublement fonctionnel</b> : les mêmes élus et ministres agissent pour d’autres institutions.</p><ul><li>72 députés F → Assemblée de la <b>COCOF</b></li><li>17 députés N → Assemblée de la <b>VGC</b></li><li>les 89 → Assemblée réunie de la <b>COCOM</b></li></ul><p>Elle finance la COCOF et la VGC selon la <b>clé 80/20</b>.</p>`,
+  links:['cocof','vgc','cocom','cf','flandre']},
+ cocof:{n:'Commission communautaire française',s:'COCOF · francophones de Bruxelles',ab:'COF',c:'var(--cof)',hex:'#e0782a',
+  par:{name:'Assemblée de la COCOF',seats:72,mode:'Composée indirectement',groups:[[72,'#e0782a','Les 72 députés bruxellois francophones']]},
+  facts:[['72','membres'],['80 %','de la dotation'],['Décrets','art. 138']],
+  parl:`<p>L’Assemblée de la COCOF = les <b>72 membres du groupe linguistique français</b> du Parlement bruxellois. Pas d’élection distincte.</p>`,
+  gov:`<p>Le <b>Collège de la COCOF</b> = les membres <b>francophones</b> du Gouvernement bruxellois (ministres et secrétaires d’État).</p>`,
+  norm:`<p>Depuis 1993, des <b>décrets</b> dans les matières que la Communauté française lui a transférées (<b>art. 138</b>) : aide aux personnes, santé, formation professionnelle…</p><p>Ex. : les <b>maisons de repos</b> francophones à Bruxelles relèvent de la COCOF.</p>`,
+  key:`<p>Sans pouvoir fiscal, elle est financée par la Région bruxelloise : <b>80</b> pour la COCOF quand la VGC reçoit <b>20</b>.</p>`,
+  links:['rbc','cf','vgc','cocom']},
+ vgc:{n:'Commission communautaire flamande',s:'VGC (Vlaamse Gemeenschapscommissie)',ab:'VGC',c:'var(--vgc)',hex:'#d9a400',
+  par:{name:'Assemblée de la VGC',seats:17,mode:'Composée indirectement',groups:[[17,'#d9a400','Les 17 députés bruxellois néerlandophones']]},
+  facts:[['17','membres'],['20 %','de la dotation'],['Aucun','pouvoir législatif']],
+  parl:`<p>L’Assemblée de la VGC = les <b>17 membres du groupe linguistique néerlandais</b> du Parlement bruxellois.</p>`,
+  gov:`<p>Le <b>Collège de la VGC</b> = les membres <b>néerlandophones</b> du Gouvernement bruxellois.</p>`,
+  norm:`<div class="key"><b>Pas de pouvoir législatif</b> : la VGC agit comme un pouvoir subordonné de la Communauté flamande (règlements, budget, subsides).</div>`,
+  key:`<p>Côté flamand, c’est la <b>Communauté flamande</b> elle-même (Parlement flamand) qui légifère pour les institutions néerlandophones de Bruxelles.</p>`,
+  links:['rbc','flandre','cocof','cocom']},
+ cocom:{n:'Commission communautaire commune',s:'COCOM · matières bicommunautaires',ab:'COM',c:'var(--com)',hex:'#7b4bb7',
+  par:{name:'Assemblée réunie de la COCOM',seats:89,mode:'Composée indirectement',groups:[[72,'#2563b0','Groupe linguistique français'],[17,'#e8b923','Groupe linguistique néerlandais']]},
+  facts:[['89','membres'],['2 groupes','majorité dans chacun'],['Ordonnances','normes adoptées']],
+  parl:`<p>L’<b>Assemblée réunie</b> = les <b>89 membres</b> du Parlement bruxellois. Mêmes personnes que le Parlement régional, autre casquette.</p><div class="key">Ses ordonnances exigent une majorité dans <b>chaque groupe linguistique</b> : aucune communauté ne peut imposer ses règles à l’autre.</div>`,
+  gov:`<p>Le <b>Collège réuni</b> = le ministre-président + les <b>2 ministres F</b> et les <b>2 ministres N</b> (sans les secrétaires d’État).</p>`,
+  norm:`<p><b>Ordonnances</b> pour les institutions <b>bicommunautaires</b> : celles qui, à Bruxelles, ne relèvent exclusivement ni de la Communauté française ni de la Communauté flamande (critère de l’<b>organisation</b>) : CPAS, hôpitaux publics, certaines maisons de repos.</p>`,
+  key:`<table><tr><th></th><th>Parlement bruxellois</th><th>Assemblée réunie</th></tr><tr><td>Entité</td><td>Région</td><td>COCOM</td></tr><tr><td>Matières</td><td>régionales</td><td>bicommunautaires</td></tr><tr><td>Exécutif</td><td>Gouvernement</td><td>Collège réuni</td></tr><tr><td>Vote</td><td>majorité de l’assemblée</td><td>+ majorité dans chaque groupe</td></tr></table>`,
+  links:['rbc','cocof','vgc']}
+};
+
+const HEX={flandre:'#f2c230',wallonie:'#e03a3e',cf:'#c2263c',dg:'#1fa67a',rbc:'#2f6fde',cocof:'#f08a24',vgc:'#c99a00',cocom:'#7b4fd0'};
+for(const k in HEX){E[k].hex=HEX[k]}
+const colourGroups={flandre:[[118,HEX.flandre],[6,HEX.rbc]],wallonie:[[75,HEX.wallonie]],dg:[[25,HEX.dg]],rbc:[[72,HEX.rbc],[17,HEX.flandre]],cf:[[75,HEX.wallonie],[19,HEX.rbc]],cocof:[[72,HEX.cocof]],vgc:[[17,HEX.vgc]],cocom:[[72,HEX.rbc],[17,HEX.flandre]]};
+for(const k in colourGroups){E[k].par.groups=E[k].par.groups.map((g,i)=>[g[0],colourGroups[k][i][1],g[2]])}
+
+// ---- map geometry (simplified borders) ----
+const S=255,P=([lo,la])=>[+((lo-2.45)*0.635*S).toFixed(1),+((51.62-la)*S).toFixed(1)];
+const N=[[2.54,51.09],[2.75,51.17],[3.10,51.30],[3.37,51.37],[3.52,51.29],[3.80,51.26],[4.10,51.36],[4.24,51.37],[4.38,51.44],[4.55,51.43],[4.67,51.43],[4.76,51.50],[5.04,51.48],[5.10,51.43],[5.24,51.26],[5.56,51.27],[5.84,51.16],[5.75,51.03],[5.77,50.95],[5.64,50.84],[5.70,50.76]];
+const L=[[2.90,50.74],[3.20,50.73],[3.60,50.74],[3.90,50.70],[4.25,50.70],[4.60,50.77],[4.80,50.80],[5.10,50.72],[5.40,50.71],[5.70,50.76]];
+const SO=[[6.02,50.76],[6.12,50.72],[6.27,50.62],[6.17,50.52],[6.40,50.33],[6.13,50.18],[6.03,50.16],[5.97,50.03],[5.81,49.80],[5.90,49.66],[5.81,49.55],[5.47,49.50],[5.30,49.65],[4.85,49.79],[4.87,50.00],[4.82,50.15],[4.70,49.99],[4.43,49.94],[4.15,49.98],[4.13,50.26],[3.66,50.32],[3.29,50.53],[3.02,50.77],[2.85,50.73]];
+const DG=[[5.97,50.75],[6.02,50.76],[6.12,50.72],[6.27,50.62],[6.17,50.52],[6.40,50.33],[6.13,50.18],[6.03,50.16],[5.97,50.24],[6.08,50.36],[6.03,50.48],[5.93,50.60]];
+const poly=a=>'M'+a.map(P).map(p=>p.join(',')).join('L')+'Z';
+const FL=poly([...N,...[...L].reverse(),[2.63,50.82]]),WA=poly([...L,...SO]),DGp=poly(DG);
+const [bx,by]=P([4.37,50.84]);
+const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Archivo, Public Sans, sans-serif" font-stretch="100%" font-weight="${o.w||800}" font-size="${o.s||22}" fill="${o.f||'#fff'}" ${o.halo?`paint-order="stroke" stroke="${o.halo}" stroke-width="5"`:''} pointer-events="none">${t}</text>`;
+function mapSVG(mode,opt={}){
+  const reg=mode==='reg', sel=opt.sel;
+  const pt=(d,c,k,extra='')=>`<path d="${d}" fill="${c}" stroke="#fff" stroke-width="2.5" ${opt.click?`data-e="${k}" tabindex="0"`:''} class="${opt.anim?'reg ':''}${sel===k?'sel':''}" ${extra}></path>`;
+  const dgL=P([6.33,50.45]);
+  return `<defs><pattern id="h-${mode}${opt.id||''}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${HEX.flandre}"/><rect width="6" height="12" fill="${HEX.cf}"/></pattern></defs>
+  <g>${pt(FL,HEX.flandre,'flandre',opt.anim?'style="animation-delay:.05s"':'')}
+  ${pt(WA,reg?HEX.wallonie:HEX.cf,reg?'wallonie':'cf',opt.anim?'style="animation-delay:.25s"':'')}
+  ${pt(DGp,reg?HEX.wallonie:HEX.dg,reg?'wallonie':'dg',(opt.anim?'style="animation-delay:.45s" ':'')+(reg?'stroke-dasharray="5 4"':''))}
+  <circle cx="${bx}" cy="${by}" r="${opt.big?30:26}" fill="${reg?HEX.rbc:`url(#h-${mode}${opt.id||''})`}" stroke="#fff" stroke-width="4" ${opt.click?'data-e="rbc" tabindex="0"':''} class="${opt.anim?'reg ':''}${sel==='rbc'?'sel':''}" ${opt.anim?'style="animation-delay:.65s"':''}></circle></g>
+  ${opt.labels===false?'':`
+  ${txt(...P([3.45,51.12]),reg?'Flandre':'Comm. flamande')}${txt(P([3.45,51.12])[0],P([3.45,51.12])[1]+22,reg?'124 députés':'néerlandais + Bruxelles',{w:500,s:15})}
+  ${txt(...P([4.6,50.3]),reg?'Wallonie':'Comm. française')}${txt(P([4.6,50.3])[0],P([4.6,50.3])[1]+22,reg?'75 députés':'94 membres (75 + 19)',{w:500,s:15})}
+  ${txt(bx+36,by+6,'Bruxelles',{a:'start',f:opt.dark?'#fff':'#13235b',halo:opt.dark?'#13235b':'#fff',s:20})}${txt(bx+36,by+24,reg?'89 députés':'deux Communautés',{a:'start',f:opt.dark?'#fff':'#13235b',halo:opt.dark?'#13235b':'#fff',s:13,w:500})}
+  <line x1="${dgL[0]}" y1="${dgL[1]}" x2="${dgL[0]+28}" y2="${dgL[1]}" stroke="${opt.dark?'#fff':'#13235b'}" stroke-width="1.4"/>
+  ${txt(dgL[0]+32,dgL[1]+6,reg?'Langue allemande':'Germanophones',{a:'start',f:opt.dark?'#fff':'#13235b',s:18,halo:opt.dark?'':'#fff'})}${txt(dgL[0]+32,dgL[1]+24,reg?'Région wallonne':'25 députés',{a:'start',f:opt.dark?'#cfd8f0':'#4b5563',s:13,w:500})}`}`;
+}
+const small=matchMedia('(max-width:600px)');
+const LEG={reg:[[HEX.flandre,'Flandre · 124'],[HEX.wallonie,'Wallonie · 75'],[HEX.rbc,'Bruxelles · 89']],com:[[HEX.flandre,'Comm. flamande · 124'],[HEX.cf,'Comm. française · 94'],[HEX.dg,'Germanophone · 25'],[`linear-gradient(90deg,${HEX.flandre} 50%,${HEX.cf} 50%)`,'Bruxelles : les deux']]};
+const leg=(id,m)=>{$(id).innerHTML=small.matches?LEG[m].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join(''):''};
+const VB=()=>small.matches?'0 50 680 520':'0 0 830 580';
+function drawMaps(first){
+  const lab=!small.matches;
+  $('heroMap').setAttribute('viewBox',VB());$('heroMap').innerHTML=mapSVG('reg',{anim:first,dark:true,id:'h',labels:lab});leg('legHero','reg');
+  $('mapReg').setAttribute('viewBox',VB());$('mapReg').innerHTML=mapSVG('reg',{id:'r',labels:lab});leg('legReg','reg');
+  $('mapCom').setAttribute('viewBox',VB());$('mapCom').innerHTML=mapSVG('com',{id:'c',labels:lab});leg('legCom','com');
+}
+drawMaps(true);
+
+// ---- hemicycles at a common scale: same seat spacing everywhere ----
+function hemi(groups,total,scale=1,center=true){
+  // Equal seat spacing everywhere; seats spread over the rows in proportion to their length,
+  // each row evenly spaced from left to right, so the figure is symmetric.
+  const d=13, r0=(center?4.2:2.4)*d, rad=d*0.4;
+  const capOf=r=>Math.floor(Math.PI*r/d)+1;
+  let rows=1; const capSum=k=>{let c=0;for(let i=0;i<k;i++)c+=capOf(r0+i*d);return c};
+  while(capSum(rows)<total)rows++;
+  if(total/capSum(rows)>0.92)rows++;
+  const radii=[...Array(rows)].map((_,i)=>r0+i*d), caps=radii.map(capOf), rs=radii.reduce((x,y)=>x+y,0);
+  let ideal=radii.map(r=>total*r/rs), counts=ideal.map(Math.floor);
+  let rest=total-counts.reduce((x,y)=>x+y,0);
+  ideal.map((v,i)=>[v-Math.floor(v),i]).sort((p,q)=>q[0]-p[0]).forEach(([,i])=>{if(rest>0){counts[i]++;rest--}});
+  for(let i=0;i<rows;i++){while(counts[i]>caps[i]){counts[i]--;const j=counts.findIndex((c,k)=>k!==i&&c<caps[k]);counts[j]++}}
+  const R=radii[rows-1], W=2*(R+rad+3), cx=W/2, cy=R+rad+3, H=cy+rad+3; let pts=[];
+  radii.forEach((r,i)=>{const n=counts[i];for(let j=0;j<n;j++){const a=Math.PI*(n===1?.5:j/(n-1));pts.push({a,r,x:cx-r*Math.cos(a),y:cy-r*Math.sin(a)})}});
+  pts.sort((p,q)=>p.a-q.a||q.r-p.r); const cols=[];groups.forEach(([n,c])=>{for(let i=0;i<n;i++)cols.push(c)});
+  return `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" width="${(W*scale).toFixed(0)}" role="img" aria-label="${total} sièges">${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${cols[i]}"/>`).join('')}${center?`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Archivo, Public Sans, sans-serif" font-weight="800" font-size="${Math.min(44,r0*.62)}" fill="currentColor">${total}</text>`:''}</svg>`;
+}
+const HL=[['Élues directement',['flandre','wallonie','rbc','dg']],['Composées indirectement',['cf','cocof','cocom','vgc']]];
+$('hemis').innerHTML=HL.map(([g,ks])=>`<div class="grp">${g}</div>`+ks.map(k=>{const d=E[k];return `<button class="h" data-e="${k}">${hemi(d.par.groups,d.par.seats,0.95,false)}<b>${d.par.name}</b><span>${d.par.seats} sièges${d.par.groups.length>1?' : '+d.par.groups.map(x=>x[0]).join(' + '):''} · ${d.par.mode.toLowerCase()}</span></button>`}).join('')).join('');
+$('hemis').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)pick(b.dataset.e,true)});
+$('bxHemi').innerHTML=hemi([[72,HEX.rbc],[17,HEX.flandre]],89,1.4)+`<p style="font-size:15px;color:var(--mute);margin:8px 0 0"><span style="color:${HEX.rbc};font-weight:700">●</span> 72 groupe français · <span style="color:${HEX.vgc};font-weight:700">●</span> 17 groupe néerlandais · répartition fixe depuis 2004</p>`;
+document.querySelectorAll('#bxHemi svg').forEach(s=>{s.style.width='100%';s.style.maxWidth='520px';s.removeAttribute('width')});
+
+// ---- explorer ----
+const TABS=[['parl','Parlement'],['gov','Gouvernement'],['norm','Normes et compétences'],['key','À retenir']];
+let st={mode:'reg',ent:'rbc',tab:'parl'};
+const statut=`<details><summary>Statut des membres (art. 120)</summary><ul><li><b>Irresponsabilité</b> (art. 58) : opinions et votes, absolue et perpétuelle.</li><li><b>Inviolabilité</b> (art. 59) : autorisation de l’assemblée pour renvoi, citation directe et arrestation, sauf flagrant délit.</li><li>Incompatibilités, indemnités, déclarations de mandats et de patrimoine.</li></ul><p>Affaire Wesphael (2013) : arrestation en flagrant délit, sans autorisation préalable.</p></details>`;
+const govC=`<details><summary>Règles communes aux gouvernements fédérés</summary><ul><li>Élus à la majorité absolue des membres du parlement ; l’élection vaut investiture.</li><li>Ministre-président : serment devant le Roi ; les autres devant le président du parlement.</li><li>Collégialité et consensus (art. 69 LSRI) ; méfiance toujours constructive (art. 71).</li><li>Pas de dissolution du parlement.</li></ul></details>`;
+const ORDERL=['flandre','wallonie','cf','dg','rbc','cocof','vgc','cocom'];
+function exMap(){$('exMap').setAttribute('viewBox',VB());$('exMap').innerHTML=mapSVG(st.mode,{click:true,sel:st.ent,id:'x',labels:!small.matches});leg('legEx',st.mode)}
+small.addEventListener('change',()=>{drawMaps(false);exMap()});
+function list(){$('list').innerHTML=ORDERL.map(k=>`<button style="--c:${E[k].hex}" data-e="${k}" aria-pressed="${st.ent===k}">${({flandre:'Flandre',wallonie:'Région wallonne',cf:'Communauté française',dg:'Communauté germanophone',rbc:'Bruxelles-Capitale',cocof:'COCOF',vgc:'VGC',cocom:'COCOM'})[k]}</button>`).join('')}
+function fiche(){
+  const d=E[st.ent];
+  $('fiche').style.setProperty('--c',d.hex);
+  $('fiche').innerHTML=`<div class="fh"><span class="badge">${d.ab}</span><div><h3>${d.n}</h3><p>${d.s}</p></div></div>
+  <div style="margin-top:12px;color:var(--ink)">${hemi(d.par.groups,d.par.seats,1)}</div>
+  <p style="margin:4px 0 0;font-size:14px;color:var(--mute)">${d.par.groups.map(([n,c,t])=>`<span style="color:${c};font-weight:700">●</span> ${/\d/.test(t)?t:n+' · '+t.toLowerCase()}`).join(' &nbsp; ')}</p>
+  <div class="fk">${d.facts.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+  <div class="tabs">${TABS.map(([k,t])=>`<button data-t="${k}" aria-pressed="${st.tab===k}">${t}</button>`).join('')}</div>
+  <div class="pane">${d[st.tab]}</div>${st.tab==='parl'?statut:''}${st.tab==='gov'?govC:''}
+  <div class="chips">${d.links.map(l=>`<button class="chip" style="--c:${E[l].hex}" data-e="${l}">${E[l].n}</button>`).join('')}</div>`;
+  const sv=$('fiche').querySelector('svg');sv.style.width='100%';sv.style.maxWidth='420px';sv.removeAttribute('width');
+}
+function pick(k,scroll){st.ent=k;st.tab='parl';exMap();list();fiche();if(!scroll&&small.matches){const fi=$('fiche');window.scrollTo({top:fi.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}if(scroll){const fi=$('fiche');window.scrollTo({top:fi.getBoundingClientRect().top+scrollY-70,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});fi.classList.remove('flash');void fi.offsetWidth;fi.classList.add('flash')}window.claude?.hot?.snapshot?.(()=>st)}
+$('exMap').addEventListener('click',e=>{const t=e.target.closest('[data-e]');if(t)pick(t.dataset.e)});
+$('exMap').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.e){e.preventDefault();pick(e.target.dataset.e)}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)pick(b.dataset.e)});
+$('fiche').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){st.tab=t.dataset.t;fiche();return}const c=e.target.closest('[data-e]');if(c)pick(c.dataset.e)});
+const setMode=m=>{st.mode=m;$('tReg').setAttribute('aria-pressed',m==='reg');$('tCom').setAttribute('aria-pressed',m==='com');exMap()};
+$('tReg').onclick=()=>setMode('reg');$('tCom').onclick=()=>setMode('com');
+
+// ---- nav highlight ----
+const links=[...document.querySelectorAll('#navlinks a')];
+const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+x.target.id;a.setAttribute('aria-current',on);if(on)a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})})})},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>io.observe(document.querySelector(a.getAttribute('href'))));
+
+const start=d=>{if(d&&d.ent){st={...st,...d}} setMode(st.mode);list();fiche()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
